@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Brain Tumor Detection — XAI Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Brain Tumor Detection</h1>
+        <p>Enhanced CNN (BatchNorm + CBAM + Dropout) with Grad-CAM Explainability</p>
+      </div>
+    </header>
+
+    {% if error %}
+      <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    <div class="card">
+      <h2>Upload an MRI Scan</h2>
+      <form action="/predict" method="post" enctype="multipart/form-data">
+        <div class="upload-box">
+          <p>Choose a brain MRI image (JPG or PNG)</p>
+          <input type="file" name="mri_image" accept=".jpg,.jpeg,.png" required>
+          <br>
+          <button type="submit" class="btn">Predict</button>
+          <button type="submit" class="btn secondary" formaction="/compare">
+            Compare Baseline vs Enhanced
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>About this demo</h2>
+      <p style="font-size: 14px; color: #4B5A60; line-height: 1.6;">
+        This tool classifies brain MRI scans into four categories —
+        Glioma, Meningioma, Pituitary Tumor, or No Tumor — using a custom
+        CNN enhanced with the Convolutional Block Attention Module
+        (CBAM). Grad-CAM is used to visualize which regions of the scan
+        the model focused on when making its prediction.
+      </p>
+    </div>
+
+    <footer>
+      Batch AIML-C16 &middot; Explainable AI-Based Brain Tumor Detection Project
+    </footer>
+  </div>
+</body>
+</html>

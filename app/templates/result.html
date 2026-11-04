@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Result — Brain Tumor Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Prediction Result</h1>
+        <p>Enhanced CNN (BatchNorm + CBAM + Dropout)</p>
+      </div>
+      <a href="/" class="btn secondary">Upload Another</a>
+    </header>
+
+    <div class="card">
+      {% if predicted_class == "No Tumor" %}
+        <div class="verdict clear">
+          <div class="label">No Tumor Detected</div>
+          <div class="sub">Confidence: {{ confidence }}%</div>
+        </div>
+      {% else %}
+        <div class="verdict tumor">
+          <div class="label">{{ predicted_class }} Detected</div>
+          <div class="sub">Confidence: {{ confidence }}%</div>
+        </div>
+      {% endif %}
+
+      <div class="result-grid">
+        <div>
+          <h3 style="font-size: 14px;">Original MRI</h3>
+          <img src="{{ url_for('static', filename='uploads/' + original_image) }}" alt="Original MRI">
+        </div>
+        <div>
+          <h3 style="font-size: 14px;">Grad-CAM — Model Attention</h3>
+          <img src="{{ url_for('static', filename='uploads/' + gradcam_image) }}" alt="Grad-CAM Overlay">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Confidence — All Classes</h2>
+      {% for class_name, prob in probabilities.items() %}
+        <div class="conf-row">
+          <div class="conf-label">
+            <span>{{ class_name.replace('_', ' ').title() }}</span>
+            <b>{{ prob }}%</b>
+          </div>
+          <div class="conf-track">
+            <div class="conf-fill" style="width: {{ prob }}%;"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <footer>
+      Batch AIML-C16 &middot; Explainable AI-Based Brain Tumor Detection Project
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Baseline vs Enhanced — Brain Tumor Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Baseline vs Enhanced Comparison</h1>
+        <p>Same MRI scan, both models, both Grad-CAM explanations</p>
+      </div>
+      <a href="/" class="btn secondary">Upload Another</a>
+    </header>
+
+    <div class="card">
+      <h2>Original MRI</h2>
+      <img
+        src="{{ url_for('static', filename='uploads/' + original_image) }}"
+        alt="Original MRI"
+        style="max-width: 300px; border-radius: 8px; border: 1px solid #D8E2E3;"
+      >
+    </div>
+
+    <div class="card">
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h3>Baseline CNN — Pred: {{ baseline_pred }} ({{ baseline_confidence }}%)</h3>
+          <img src="{{ url_for('static', filename='uploads/' + baseline_gradcam) }}" alt="Baseline Grad-CAM">
+        </div>
+        <div class="compare-col">
+          <h3>Enhanced CNN + CBAM — Pred: {{ enhanced_pred }} ({{ enhanced_confidence }}%)</h3>
+          <img src="{{ url_for('static', filename='uploads/' + enhanced_gradcam) }}" alt="Enhanced Grad-CAM">
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Batch AIML-C16 &middot; Explainable AI-Based Brain Tumor Detection Project
+    </footer>
+  </div>
+</body>
+</html>

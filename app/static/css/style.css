@@ -1,0 +1,199 @@
+/* style.css — clinical, minimal styling for the Brain Tumor XAI demo */
+
+:root {
+  --teal-deep: #10424B;
+  --teal-mid: #1B5F69;
+  --bg: #EEF3F4;
+  --card: #FFFFFF;
+  --line: #D8E2E3;
+  --slate: #4B5A60;
+  --slate-soft: #7C8C91;
+  --amber: #E0862D;
+  --amber-soft: #FBEBD9;
+  --green: #2F8F6C;
+  --green-soft: #E1F3EC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: #0F2B30;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+header.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+
+header.topbar h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+header.topbar p {
+  font-size: 12px;
+  color: var(--slate-soft);
+  margin-top: 2px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.upload-box {
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  padding: 32px;
+  text-align: center;
+}
+
+input[type="file"] {
+  margin: 14px 0;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--teal-deep);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 4px;
+}
+
+.btn:hover {
+  background: var(--teal-mid);
+}
+
+.btn.secondary {
+  background: var(--slate-soft);
+}
+
+.error-box {
+  background: var(--amber-soft);
+  border: 1px solid #F0D2A8;
+  color: #8A5A16;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.result-grid img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.verdict {
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.verdict.tumor {
+  background: var(--amber-soft);
+  border: 1px solid #F0D2A8;
+}
+
+.verdict.clear {
+  background: var(--green-soft);
+  border: 1px solid #BFE4D3;
+}
+
+.verdict .label {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.verdict .sub {
+  font-size: 13px;
+  color: var(--slate);
+  margin-top: 2px;
+}
+
+.conf-row {
+  margin-bottom: 10px;
+}
+
+.conf-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.conf-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.conf-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal-mid), var(--teal-deep));
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.compare-col h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.compare-col img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+
+footer {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--slate-soft);
+  text-align: center;
+}
